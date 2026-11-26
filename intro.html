@@ -1,0 +1,267 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SECURE SOFTWARE | Initializing</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background: #080d19;
+    color: white;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.glow {
+    position: absolute;
+    width: 550px;
+    height: 550px;
+    background: #087cff;
+    filter: blur(170px);
+    opacity: 0.22;
+    animation: lightMove 6s infinite alternate ease-in-out;
+}
+
+@keyframes lightMove {
+    from { transform: translate(-180px, -80px); }
+    to { transform: translate(180px, 80px); }
+}
+
+.content {
+    position: relative;
+    text-align: center;
+    z-index: 2;
+    animation: appear 1.5s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.tag {
+    color: #55b9ff;
+    font-size: 12px;
+    letter-spacing: 5px;
+    margin-bottom: 25px;
+}
+
+h1 {
+    font-size: 46px;
+    letter-spacing: 5px;
+    font-weight: 600;
+    text-shadow: 0 0 25px #168bff70;
+}
+
+.line {
+    width: 100px;
+    height: 3px;
+    margin: 22px auto;
+    background: linear-gradient(
+        90deg, transparent, #39a9ff, transparent
+    );
+}
+
+.name {
+    font-size: 19px;
+    margin-top: 28px;
+    color: #e3edff;
+    letter-spacing: 1px;
+}
+
+.guide {
+    font-size: 14px;
+    color: #8295b5;
+    margin-top: 12px;
+}
+
+.loading {
+    margin-top: 65px;
+    font-size: 12px;
+    letter-spacing: 4px;
+    color: #8ca8ca;
+}
+
+.dots {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 13px;
+    height: 35px;
+    margin-top: 15px;
+}
+
+.dots span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #42aaff;
+    animation: pulse 1s infinite ease-in-out;
+    box-shadow: 0 0 12px #168bff;
+}
+
+.dots span:nth-child(2) { animation-delay: .15s; }
+.dots span:nth-child(3) { animation-delay: .30s; }
+.dots span:nth-child(4) { animation-delay: .45s; }
+.dots span:nth-child(5) { animation-delay: .60s; }
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(.6);
+        opacity: .4;
+    }
+    50% {
+        transform: scale(1.7);
+        opacity: 1;
+    }
+}
+
+.progress {
+    width: 250px;
+    height: 3px;
+    background: #1d2b42;
+    margin: 20px auto 0;
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+.progress span {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: #48b2ff;
+    box-shadow: 0 0 12px #168bff;
+    animation: load 5s linear forwards;
+}
+
+@keyframes load {
+    to { width: 100%; }
+}
+
+.footer {
+    position: absolute;
+    bottom: 30px;
+    color: #52647f;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="glow"></div>
+
+<div class="content">
+
+    <div class="tag">AUTOMATED TESTING ENVIRONMENT</div>
+
+    <h1>SECURE_SOFTWARE</h1>
+
+    <div class="line"></div>
+
+    <div class="name">
+        Ritik <span style="color:#55b9ff;">(24BCS11928)</span>
+    </div>
+
+    <div class="guide">Presented to Harteej Sir</div>
+
+    <div class="loading">INITIALIZING TEST SUITE</div>
+
+    <div class="dots">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+    <div class="progress"><span></span></div>
+
+</div>
+
+<div class="footer">
+    SECURE SOFTWARE PROJECT • SYSTEM READY
+</div>
+
+<script>
+window.addEventListener("load", async function () {
+
+    try {
+        const AudioContext =
+            window.AudioContext || window.webkitAudioContext;
+
+        const audio = new AudioContext();
+
+        await audio.resume();
+
+        const master = audio.createGain();
+        master.gain.value = 0.85;
+        master.connect(audio.destination);
+
+        function tone(freq, start, duration, volume, type) {
+
+            const osc = audio.createOscillator();
+            const gain = audio.createGain();
+
+            osc.type = type || "sine";
+            osc.frequency.setValueAtTime(freq, start);
+
+            gain.gain.setValueAtTime(0.001, start);
+            gain.gain.linearRampToValueAtTime(
+                volume, start + 0.18
+            );
+            gain.gain.exponentialRampToValueAtTime(
+                0.001, start + duration
+            );
+
+            osc.connect(gain);
+            gain.connect(master);
+
+            osc.start(start);
+            osc.stop(start + duration + 0.05);
+        }
+
+        const now = audio.currentTime;
+
+        // Soft cinematic startup bass
+        tone(110, now, 2.8, 0.10, "sine");
+        tone(164.81, now + 0.15, 2.5, 0.045, "sine");
+
+        // Rising futuristic electronic tones
+        tone(440, now + 0.35, 1.3, 0.065, "sine");
+        tone(554.37, now + 0.85, 1.5, 0.065, "sine");
+        tone(659.25, now + 1.35, 1.6, 0.075, "sine");
+
+        // Clear finishing chime
+        tone(783.99, now + 2.0, 1.8, 0.085, "sine");
+        tone(1046.50, now + 2.35, 2.0, 0.055, "sine");
+
+    } catch (error) {
+        console.log("Audio unavailable:", error);
+    }
+
+});
+</script>
+
+</body>
+</html>
